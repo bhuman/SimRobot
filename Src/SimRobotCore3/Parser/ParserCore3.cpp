@@ -449,6 +449,7 @@ Element* ParserCore3::materialElement()
   Geometry::Material* material = new Geometry::Material();
   material->friction = getFloatPositive("friction", false, 0.f);
   material->rollingFriction = getFloatPositive("rollingFriction", false, 0.f);
+  material->restitution = getFloatMinMax("restitution", false, 0.f, 0.f, 0.99f);
   return material;
 }
 

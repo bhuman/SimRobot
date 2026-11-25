@@ -916,6 +916,10 @@ In addition to the usual grouping elements `(...)`, `[...]`, and `{...}`, the fo
           - **Use**: optional
           - **Default**: 0
           - **Range**: [0, MAXFLOAT]
+      - `restitution`: Specifies roughly which fraction of its speed a body keeps when it bounces off a geometry without a `Material` (e.g. a ball off the ground). If the other geometry has a `Material`, too, the bounciness of both is averaged. 0 means no bounce. Since contacts are soft, the actual fraction is slightly higher (by about 0.1 at 0.5).
+          - **Use**: optional
+          - **Default**: 0
+          - **Range**: [0, 0.99]
 
 
 ### motorClass

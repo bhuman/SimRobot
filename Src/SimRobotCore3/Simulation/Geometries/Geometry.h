@@ -30,6 +30,7 @@ public:
   public:
     float friction = 0.f; /**< The friction of the material */
     float rollingFriction = 0.f; /**< The rolling friction of the material */
+    float restitution = 0.f; /**< How much of its speed a body keeps when bouncing off a rigid surface (0 = no bounce) */
 
   private:
     /**

@@ -9,10 +9,10 @@
 #include "LightSpace.h"
 #include "Graphics/Light.h"
 #include "Platform/Assert.h"
+#include "Tools/Math/Constants.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
-#include <numbers>
 #include <vector>
 
 namespace
@@ -62,7 +62,7 @@ namespace
     float bestArea = std::numeric_limits<float>::max();
     for(int i = 0; i < numOfRolls; ++i)
     {
-      const float angle = static_cast<float>(i) * (0.5f * std::numbers::pi_v<float> / static_cast<float>(numOfRolls));
+      const float angle = static_cast<float>(i) * (pi_2 / static_cast<float>(numOfRolls));
       const float c = std::cos(angle), s = std::sin(angle);
       Bounds candidate;
       for(const Vector2f& point : points)

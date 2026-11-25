@@ -6,8 +6,12 @@
 
 #include "Geometry.h"
 #include "Platform/Assert.h"
+#include "Simulation/Scene.h"
+#include "Simulation/Simulation.h"
+#include "Tools/Math/Constants.h"
 #include "Tools/OpenGLTools.h"
 #include <mujoco/mujoco.h>
+#include <cmath>
 
 Geometry::Geometry()
 {
@@ -67,6 +71,16 @@ void Geometry::createGeometry(mjsBody* body, int collisionGroup, const Pose3f& o
         geom->friction[1] = material->rollingFriction;
         geom->friction[2] = material->rollingFriction;
         geom->condim = 6;
+      }
+      if(material->restitution > 0.f)
+      {
+        // MuJoCo has no restitution coefficient. A contact is a damped spring, which bounces back with
+        // exp(-pi * zeta / sqrt(1 - zeta^2)) of its speed. Its natural frequency is 1 / (timeConst * zeta),
+        // which must stay well below the step frequency for the integration to be stable.
+        const float logRestitution = std::log(material->restitution);
+        const float dampRatio = -logRestitution / std::sqrt(pi * pi + logRestitution * logRestitution);
+        geom->solref[0] = 2.f * Simulation::simulation->scene->stepLength / dampRatio;
+        geom->solref[1] = dampRatio;
       }
     }
 
