@@ -72,9 +72,9 @@ bool Simulation::loadFile(const std::string& filename, std::list<std::string>& e
   spec->compiler.saveinertial = 1;
 
   spec->option.timestep = scene->stepLength;
-  spec->option.apirate = scene->stepLength;
-  spec->option.integrator = mjINT_EULER;
-  spec->option.iterations = 50;
+  spec->option.integrator = mjINT_IMPLICIT;
+  spec->option.iterations = 15;
+  spec->option.ls_iterations = 30;
   spec->option.tolerance = 1e-6;
   spec->option.solver = mjSOL_NEWTON;
   spec->option.jacobian = mjJAC_AUTO;

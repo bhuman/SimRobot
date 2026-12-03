@@ -59,7 +59,7 @@ void SingleDistanceSensor::DistanceSensor::updateValue()
   mju_f2n(origin, pose.translation.data(), 3);
   mju_f2n(dir, pose.rotation.col(0).data(), 3);
 
-  const float dist = static_cast<float>(mj_ray(Simulation::simulation->model, Simulation::simulation->data, origin, dir, nullptr, 1, -1, nullptr));
+  const float dist = static_cast<float>(mj_ray(Simulation::simulation->model, Simulation::simulation->data, origin, dir, nullptr, 1, -1, nullptr, nullptr));
   if(dist < 0.f)
     data.floatValue = max;
   else if(dist < min)

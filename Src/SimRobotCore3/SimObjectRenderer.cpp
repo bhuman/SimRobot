@@ -361,7 +361,7 @@ Body* SimObjectRenderer::selectObject(const Vector3f& projectedClick)
   mjtNum origin[3], dir2[3];
   mju_f2n(origin, cameraPos.data(), 3);
   mju_f2n(dir2, dir.data(), 3);
-  const mjtNum dist = mj_ray(Simulation::simulation->model, Simulation::simulation->data, origin, dir2, nullptr, 0, -1, &geometryIndex);
+  const mjtNum dist = mj_ray(Simulation::simulation->model, Simulation::simulation->data, origin, dir2, nullptr, 0, -1, &geometryIndex, nullptr);
   if(dist < static_cast<mjtNum>(0))
     return nullptr;
   ASSERT(geometryIndex >= 0);
