@@ -86,7 +86,7 @@ void ServoMotor::act()
        target[searchIndex].executionTimestamp > lastExecutedSetpoint.executionTimestamp)
       lastExecutedSetpoint = target[searchIndex];
     searchIndex++;
-    if(searchIndex > targetSize)
+    if(searchIndex >= targetSize)
       searchIndex = 0;
     if(searchIndex == index)
       break;
@@ -128,14 +128,6 @@ float ServoMotor::Controller::getOutput(float currentPos, float setpoint, float 
 void ServoMotor::setValue(float value)
 {
   setpoint = value;
-  const Axis::Deflection* deflection = joint->axis->deflection;
-  if(deflection)
-  {
-    if(setpoint > deflection->max)
-      setpoint = deflection->max;
-    else if(setpoint < deflection->min)
-      setpoint = deflection->min;
-  }
 }
 
 void ServoMotor::setPuppetState(bool isPuppet)
